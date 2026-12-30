@@ -1,0 +1,32 @@
+MOC QUAY LAI TRUOC KHI GOP GIO
+
+Commit goc: 0ee493a3d110a20e5cb5a4fffaa00450131340a0
+Nhanh goc tren GitHub: split_3kg_faceid
+Nhanh backup local: backup/pre-splitTime-20261130
+Git bundle da verify: E:\Winform\Weigh_LVL\Dev_WeighChemical\artifacts\splitTime-backup\pre-splitTime.bundle
+
+Sau khi commit cong viec tren splitTime, quay lai source cu bang:
+    git switch split_3kg_faceid
+Hoac chon nhanh backup local. Khong can reset --hard hay xoa du lieu.
+
+CSDL:
+- Ung dung KHONG tu chay script doi cau truc.
+- Sao luu CSDL va dung can truoc khi IT chay Database/Migrations/20261130_MergedTime_IsExtra.sql.
+- Script giu nguyen gia tri 0/1, default hien tai, NULL/NOT NULL va cac ban ghi. Chi doi bit thanh tinyint de luu ma 2.
+- Chua co ban ghi Is_Extra=2: co the chay script rollback di kem.
+- Da co ban ghi Is_Extra=2: chi quay lai source cu, GIU tinyint; script rollback se tu choi de khong doi 2 thanh 1 va mat dau vet.
+- Source cu van doc cac dong theo tung ReportTime nhu truoc. Khong xoa cac dong da can.
+
+NGUYEN TAC GOP
+- Combo 2 mac dinh index 0: Khong gop. Chi lay cac khung trong combo 1 nam phia sau khung da chon; duoc bo qua khung trung gian.
+- Cung ngay/xuong, hop chat co trong ca hai gio, TimeUse=2, chua co ban ghi can o ca hai gio va khong co me tam cua hai gio tren may hien tai.
+- Loai hop chat co thanh phan thuoc Weigh_Chemical_Tru_Bi (KhoiLuongTinh > 0).
+- Cac don chat cua luot gop dang thuc hien duoc can tiep voi snapshot ID/du lieu cua chinh luot do. Neu may khac/SQL thay doi, phai tai lai.
+- Khong tu luu khi scan. Can, cho on dinh va chia tua >15 kg giu luong hien tai.
+- Phan bo moi don chat theo D1:D2: W1=Round(Wkg*D1/(D1+D2),4,AwayFromZero), W2=Wkg-W1; giu tong chinh xac.
+- Kiem tra tong va tung gio. Hai dong voi ReportTime rieng, Stage rieng, BatchNo hien tai va Is_Extra=2 cung transaction Serializable.
+- Loi dong thu hai rollback ca hai. Khong tu ghi lai/de len ban ghi da can.
+
+DIEU KIEN TRIEN KHAI
+- LVL can SplitBatchNo int; nha may khac dung BatchNo int. Can Is_Extra tinyint/smallint/int. Script khong tu doi SplitBatchNo thanh BatchNo.
+- Dong ung dung truoc khi build/chay lai source cu; khong ngat phien can dang thuc hien.
